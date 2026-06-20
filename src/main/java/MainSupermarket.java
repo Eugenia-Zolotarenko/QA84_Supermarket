@@ -19,6 +19,8 @@ public class MainSupermarket {
         Product p10 = new Product("Chicken Breast", 1010, "kg", 9.99);
 
         Supermarket lidl = new Supermarket("Lidl", "Herzel 20, Rehovort");
+        lidl.populateStockList();
+        lidl.printProducts();
 
         lidl.addProduct(p10, 24);
         lidl.addProduct(p9, 48);
@@ -31,6 +33,10 @@ public class MainSupermarket {
         lidl.addProduct(p2, 70);
         lidl.addProduct(p1, 60);
 
+        lidl.printProducts();
+        lidl.saveProductsToFile("lidl", "products.txt");
+        lidl.readProductsFromFile("lidl", "products.txt");
+        System.out.println("products from file:");
         lidl.printProducts();
 
         Product p11 = new Product("Potato", 1011, "kg", 6.99);
@@ -70,6 +76,8 @@ public class MainSupermarket {
 
         lidl.reducePriceForAll(10);
         lidl.printProducts();
+
+        System.out.printf("Total coast HW: %.2f Euro\n",  lidl.totalCoastHW());
 
     }
 }

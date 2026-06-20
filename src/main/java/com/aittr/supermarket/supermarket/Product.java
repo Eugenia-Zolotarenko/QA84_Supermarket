@@ -73,7 +73,7 @@ public class Product implements Comparable<Product>{
 
     @Override
     public String toString() {
-        return     "Name: "  + this.name
+        return     "Name: "   + this.name
                 + "| Code: "  + this.code
                 + "| Price: " + Math.floor(this.price * 100) / 100
                 // control that price format has two decimal numbers by output
@@ -95,7 +95,7 @@ public class Product implements Comparable<Product>{
             return false;
         if (this.getClass() != obj.getClass()) //getClass return name of Class
             return false;
-        Product other = (Product) obj;  // cast obj to type Product
+        Product other = (Product) obj;  // cast obj (type Object) to type Product
         return this.code == other.code;
 
 //        if (o == null || getClass() != o.getClass()) return false;
